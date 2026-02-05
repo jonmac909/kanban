@@ -2,6 +2,7 @@
 
 import { Card as CardType } from '@/types';
 import { Draggable } from '@hello-pangea/dnd';
+import AgentStatusBadge from './AgentStatusBadge';
 
 interface CardProps {
   card: CardType;
@@ -77,9 +78,16 @@ export default function Card({ card, index, onEdit, onDelete }: CardProps) {
                 {card.priority}
               </span>
             </div>
-            {card.dueDate && (
-              <span className="text-gray-400">{formatDate(card.dueDate)}</span>
-            )}
+            <div className="flex items-center gap-3">
+              <AgentStatusBadge
+                assignee={card.assignee}
+                status={card.status}
+                size="sm"
+              />
+              {card.dueDate && (
+                <span className="text-gray-400">{formatDate(card.dueDate)}</span>
+              )}
+            </div>
           </div>
         </div>
       )}

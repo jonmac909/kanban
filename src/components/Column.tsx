@@ -13,6 +13,7 @@ interface ColumnProps {
   onDeleteCard: (cardId: string) => void;
   onDeleteColumn: (columnId: string) => void;
   onEditColumn: (columnId: string, newTitle: string) => void;
+  onClearColumn?: (columnId: string) => void;
 }
 
 export default function Column({
@@ -24,6 +25,7 @@ export default function Column({
   onDeleteCard,
   onDeleteColumn,
   onEditColumn,
+  onClearColumn,
 }: ColumnProps) {
   return (
     <Draggable draggableId={column.id} index={index}>
@@ -41,6 +43,15 @@ export default function Column({
                 onChange={(e) => onEditColumn(column.id, e.target.value)}
                 className="font-bold text-lg bg-transparent border-none outline-none text-white flex-1"
               />
+              {onClearColumn && cards.length > 0 && (
+                <button
+                  onClick={() => onClearColumn(column.id)}
+                  className="text-gray-400 hover:text-yellow-400 ml-2 text-xs"
+                  title="Clear all cards"
+                >
+                  🗑️
+                </button>
+              )}
               <button
                 onClick={() => onDeleteColumn(column.id)}
                 className="text-gray-400 hover:text-red-400 ml-2"

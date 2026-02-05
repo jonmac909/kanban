@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Card, Priority } from '@/types';
+import AgentStatusBadge from './AgentStatusBadge';
 
 interface CardModalProps {
   isOpen: boolean;
@@ -16,12 +17,17 @@ const PRESET_COLORS = [
   '#33FFF5', '#FF8C33', '#8C33FF', '#33FF8C', '#FF3333',
 ];
 
+const AGENTS = ['Neo', 'Tank', 'Trinity', 'Morpheus', 'Oracle', 'Ana'];
+const STATUSES: Array<'assigned' | 'progress' | 'review' | 'done'> = ['assigned', 'progress', 'review', 'done'];
+
 export default function CardModal({ isOpen, onClose, onSave, card, columnId }: CardModalProps) {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [labels, setLabels] = useState<string[]>([]);
   const [dueDate, setDueDate] = useState('');
   const [priority, setPriority] = useState<Priority>('medium');
+  const [assignee, setAssignee] = useState<string>('');
+  const [status, setStatus] = useState<'assigned' | 'progress' | 'review' | 'done' | ''>('');
 
   useEffect(() => {
     if (card) {
@@ -30,12 +36,16 @@ export default function CardModal({ isOpen, onClose, onSave, card, columnId }: C
       setLabels(card.labels);
       setDueDate(card.dueDate || '');
       setPriority(card.priority);
+      setAssignee(card.assignee || '');
+      setStatus(card.status || '');
     } else {
       setTitle('');
       setDescription('');
       setLabels([]);
       setDueDate('');
       setPriority('medium');
+      setAssignee('');
+      setStatus('');
     }
   }, [card, isOpen]);
 
@@ -50,6 +60,8 @@ export default function CardModal({ isOpen, onClose, onSave, card, columnId }: C
       labels,
       dueDate: dueDate || undefined,
       priority,
+      assignee: assignee || undefined,
+      status: status || undefined,
     };
 
     onSave(cardData);
@@ -158,6 +170,42 @@ export default function CardModal({ isOpen, onClose, onSave, card, columnId }: C
                 </button>
               ))}
             </div>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-400 mb-2">
+              Assignee
+            </label>
+            <select
+              value={assignee}
+              onChange={(e) => setAssignee(e.target.value)}
+              className="w-full bg-[#0D0F1C] text-white rounded-lg px-4 py-2 outline-none focus:ring-2 focus:ring-[#47A8DF]"
+            >
+              <option value="">Unassigned</option>
+              {AGENTS.map(agent => (
+                <option key={agent} value={agent}>
+                  {agent}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-400 mb-2">
+              Status
+            </label>
+            <select
+              value={status}
+              onChange={(e) => setStatus(e.target.value as typeof status)}
+              className="w-full bg-[#0D0F1C] text-white rounded-lg px-4 py-2 outline-none focus:ring-2 focus:ring-[#47A8DF]"
+            >
+              <option value="">None</option>
+              {STATUSES.map(s => (
+                <option key={s} value={s}>
+                  {s.charAt(0).toUpperCase() + s.slice(1)}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div className="flex gap-3 pt-4">
