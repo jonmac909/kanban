@@ -238,6 +238,28 @@ export default function Board({ data, setData }: BoardProps) {
     });
   };
 
+  const handleClearColumn = (columnId: string) => {
+    if (!confirm('Clear all cards from this column?')) return;
+
+    const column = data.columns[columnId];
+    const newCards = { ...data.cards };
+    column.cardIds.forEach(cardId => {
+      delete newCards[cardId];
+    });
+
+    setData({
+      ...data,
+      cards: newCards,
+      columns: {
+        ...data.columns,
+        [columnId]: {
+          ...column,
+          cardIds: [],
+        },
+      },
+    });
+  };
+
   return (
     <>
       <DragDropContext onDragEnd={handleDragEnd}>
@@ -265,6 +287,7 @@ export default function Board({ data, setData }: BoardProps) {
                       onDeleteCard={handleDeleteCard}
                       onDeleteColumn={handleDeleteColumn}
                       onEditColumn={handleEditColumn}
+                      onClearColumn={handleClearColumn}
                     />
                   );
                 })}

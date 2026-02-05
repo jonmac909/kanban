@@ -7,6 +7,8 @@ export interface Card {
   labels: string[]; // color codes like '#FF5733'
   dueDate?: string;
   priority: Priority;
+  assignee?: string;
+  status?: 'progress' | 'assigned' | 'review' | 'done';
 }
 
 export interface Column {
